@@ -2,15 +2,11 @@ package com.example.ProjetoToDoList.entity;
 
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Getter
@@ -19,7 +15,7 @@ import lombok.Setter;
 public class ToDoEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long Id;
+    private Long id;
 
     @Column(name = "titulo", nullable = false, length = 100)
     private String titulo;
@@ -29,15 +25,15 @@ public class ToDoEntity {
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
-    private CreationTimestamp created_at;
+    private LocalDateTime createdAt;
 
     @UpdateTimestamp
     @Column(name = "updated_at")
-    private CreationTimestamp updated_at;
+    private LocalDateTime updatedAt;
 
     @Column(name = "ativo", nullable = false)
-    private boolean ativo = false;
+    private boolean ativo = true;
 
-    public ToDoEntity(){
+    public ToDoEntity() {
     }
 }
