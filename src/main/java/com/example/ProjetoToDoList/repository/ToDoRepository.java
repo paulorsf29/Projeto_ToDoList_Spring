@@ -2,7 +2,10 @@ package com.example.ProjetoToDoList.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface ToDoRepository extends JpaRepository<ToDoRepository, Long> {
+import com.example.ProjetoToDoList.entity.ToDoEntity;
+
+public interface ToDoRepository extends JpaRepository<ToDoEntity, Long> {
     boolean existsByTitulo(String titulo);
+
     
 }

@@ -1,8 +1,16 @@
 package com.example.ProjetoToDoList.service;
 
-import org.springframework.stereotype.Service;
+import java.util.List;
+import java.util.Optional;
 
-@Service
-public class TodoService {
-    
+
+import com.example.ProjetoToDoList.entity.ToDoEntity;
+
+public interface TodoService {
+    List<ToDoEntity> findAll();
+    Optional<ToDoEntity> findById(Long id);
+    ToDoEntity save(ToDoEntity toDoEntity);
+    ToDoEntity update(Long id, ToDoEntity toDoEntity);
+    void deleteByID(Long id);
+    boolean existsByTitulo(String titulo);
 }
