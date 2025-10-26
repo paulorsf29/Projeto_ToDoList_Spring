@@ -8,6 +8,7 @@ public class ProjetoToDoListApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(ProjetoToDoListApplication.class, args);
+
 	}
 
 }
